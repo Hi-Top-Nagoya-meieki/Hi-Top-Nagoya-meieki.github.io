@@ -86,6 +86,19 @@ a { color: inherit; }
   max-width: 42em;
 }
 
+/* 事業紹介・メディアセクションは文字をワンランク大きく */
+.business .section-eyebrow,
+.media .section-eyebrow {
+  font-size: 0.9rem;
+}
+.business .section-lead,
+.media .section-lead {
+  font-size: 1.05rem;
+}
+.business .section-lead {
+  max-width: none;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -173,18 +186,20 @@ a { color: inherit; }
   background: var(--gold);
 }
 .hero-inner { text-align: center; }
-.hero-eyebrow {
-  font-size: 0.95rem;
-  letter-spacing: 0.18em;
-  margin: 0 0 1rem;
-  opacity: 0.9;
+.hero-message {
+  font-size: clamp(1.15rem, 3.2vw, 1.6rem);
+  line-height: 1.6;
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+  opacity: 0.95;
+  text-wrap: balance;
 }
 .hero-title {
-  font-size: clamp(1.7rem, 4.4vw, 2.7rem);
-  line-height: 1.5;
+  font-size: clamp(1.8rem, 6vw, 2.7rem);
+  line-height: 1.4;
   margin: 0 0 2.2rem;
   text-wrap: balance;
-  font-weight: 700;
+  font-weight: 800;
 }
 .hero-cta {
   display: flex;
@@ -226,7 +241,7 @@ a { color: inherit; }
 .mission-eyebrow {
   color: var(--gold);
   letter-spacing: 0.2em;
-  font-size: 0.85rem;
+  font-size: 1.6rem;
   font-weight: 700;
   margin: 0 0 1rem;
 }
@@ -271,17 +286,17 @@ a { color: inherit; }
 
 .biz-card h3 {
   color: var(--navy);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   margin: 0 0 0.7rem;
 }
 
 .biz-overview {
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin: 0 0 0.8rem;
 }
 
 .biz-target {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--ink-muted);
   margin: 0 0 1rem;
 }
@@ -293,7 +308,7 @@ a { color: inherit; }
   border-radius: 999px;
   padding: 0.1em 0.7em;
   margin-right: 0.5em;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
 }
 
 .biz-links {
@@ -319,6 +334,7 @@ a { color: inherit; }
   border-color: var(--gold);
   color: var(--gold-deep, var(--navy));
 }
+.biz-card .link-btn { font-size: 0.85rem; }
 
 .badge-prep {
   position: absolute;
@@ -342,7 +358,7 @@ a { color: inherit; }
   gap: 1.6rem;
 }
 .media-group h3 {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--navy);
   margin: 0 0 0.6rem;
 }
@@ -370,10 +386,10 @@ a { color: inherit; }
 .media-btn .biz-name {
   font-weight: 700;
   color: var(--navy);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 .media-btn .platform-name {
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
 }
 .media-btn.pending {
