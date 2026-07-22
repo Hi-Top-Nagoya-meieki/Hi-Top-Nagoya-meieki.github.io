@@ -254,6 +254,7 @@ a { color: inherit; }
   text-wrap: balance;
 }
 .only-mobile { display: none; }
+.only-desktop { display: inline; }
 
 /* ---------- Business ---------- */
 .business { padding: 4.5rem 0; }
@@ -293,12 +294,16 @@ a { color: inherit; }
 .biz-overview {
   font-size: 1rem;
   margin: 0 0 0.8rem;
+  text-align: left;
+  align-self: stretch;
 }
 
 .biz-target {
   font-size: 0.92rem;
   color: var(--ink-muted);
   margin: 0 0 1rem;
+  text-align: left;
+  align-self: stretch;
 }
 .biz-target span {
   display: inline-block;
@@ -518,6 +523,7 @@ a { color: inherit; }
 
   .biz-grid { grid-template-columns: 1fr; }
   .only-mobile { display: inline; }
+  .only-desktop { display: none; }
   .hero { padding: 3.8rem 0 3.4rem; }
 }
 
