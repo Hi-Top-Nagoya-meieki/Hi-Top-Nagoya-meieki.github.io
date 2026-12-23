@@ -13,7 +13,7 @@
   --ink-muted: #57647C;
   --border: #DDE6F0;
 
-  --font-jp: "Yu Gothic Medium", "YuGothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+  --font-jp: "BIZ UDPGothic", "Yu Gothic Medium", "YuGothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
 
   --container: 1120px;
 }
@@ -86,13 +86,11 @@ a { color: inherit; }
   max-width: 42em;
 }
 
-/* 事業紹介・メディアセクションは文字をワンランク大きく */
-.business .section-eyebrow,
-.media .section-eyebrow {
+/* 事業紹介セクションは文字をワンランク大きく */
+.business .section-eyebrow {
   font-size: 0.9rem;
 }
-.business .section-lead,
-.media .section-lead {
+.business .section-lead {
   font-size: 1.05rem;
 }
 .business .section-lead {
@@ -142,7 +140,7 @@ a { color: inherit; }
   border-bottom: 2px solid transparent;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
-.site-nav a:hover, .site-nav a:focus-visible {
+.site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current] {
   color: var(--navy);
   border-color: var(--gold);
 }
@@ -172,18 +170,14 @@ a { color: inherit; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
-.hero {
-  background: linear-gradient(155deg, var(--sky) 0%, var(--sky-deep) 45%, var(--navy) 100%);
-  color: #fff;
-  position: relative;
-  padding: 5rem 0 4.5rem;
+/* トップの写真：.hero（空の部分）と .mission（街の部分）の背景に1枚で敷く */
+.top-visual {
+  background: #A9D6F2 url("../assets/img/hero-fuji.jpg") 50% 20% / cover no-repeat;
+  border-bottom: 4px solid var(--gold);
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 4px;
-  background: var(--gold);
+.hero {
+  color: var(--navy-deep);
+  padding: 3.6rem 0 4.5rem;
 }
 .hero-inner { text-align: center; }
 .hero-message {
@@ -191,13 +185,12 @@ a { color: inherit; }
   line-height: 1.6;
   margin: 0 0 0.9rem;
   font-weight: 600;
-  opacity: 0.95;
   text-wrap: balance;
 }
 .hero-title {
   font-size: clamp(1.8rem, 6vw, 2.7rem);
   line-height: 1.4;
-  margin: 0 0 2.2rem;
+  margin: 0 0 3.6rem;
   text-wrap: balance;
   font-weight: 800;
 }
@@ -225,15 +218,18 @@ a { color: inherit; }
 }
 .btn-primary:hover { background: #DBB43C; }
 .btn-outline {
-  border-color: #fff;
-  color: #fff;
-  background: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+  background: rgba(255,255,255,0.85);
 }
-.btn-outline:hover { background: rgba(255,255,255,0.12); }
+.btn-outline:hover { background: #fff; }
+
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--sky-deep); }
 
 /* ---------- Mission ---------- */
 .mission {
-  background: var(--navy);
+  background: rgba(16,35,63,0.72);
   color: #fff;
   text-align: center;
   padding: 3.4rem 1.4rem;
@@ -279,8 +275,8 @@ a { color: inherit; }
 }
 
 .biz-logo {
-  width: 96px;
-  height: 96px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
   margin-bottom: 0.9rem;
 }
@@ -291,38 +287,14 @@ a { color: inherit; }
   margin: 0 0 0.7rem;
 }
 
-.biz-overview {
-  font-size: 1rem;
-  margin: 0 0 0.8rem;
+.overview-list {
+  margin: 0 0 1.4rem;
+  padding-left: 1.2em;
   text-align: left;
-  align-self: stretch;
 }
-
-.biz-target {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-  margin: 0 0 1rem;
-  text-align: left;
-  align-self: stretch;
-}
-.biz-target span {
-  display: inline-block;
-  color: var(--navy);
-  font-weight: 700;
-  background: var(--surface-alt);
-  border-radius: 999px;
-  padding: 0.1em 0.7em;
-  margin-right: 0.5em;
-  font-size: 0.85rem;
-}
-
-.biz-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-top: auto;
-}
+.overview-list li { margin-bottom: 0.4em; }
+.biz-card .overview-list { align-self: stretch; }
+.biz-card .btn { margin-top: auto; }
 
 .link-btn {
   display: inline-block;
@@ -339,68 +311,151 @@ a { color: inherit; }
   border-color: var(--gold);
   color: var(--gold-deep, var(--navy));
 }
-.biz-card .link-btn { font-size: 0.85rem; }
-
-.badge-prep {
-  position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
-  background: var(--gold);
-  color: var(--navy-deep);
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.3em 0.7em;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
+/* ---------- 事業ページ（ライフ・ネイチャー） ---------- */
+.page-head {
+  background: var(--surface-alt);
+  border-bottom: 4px solid var(--gold);
+  padding: 3.2rem 0;
 }
-
-/* ---------- Media / links ---------- */
-.media { padding: 4rem 0; background: var(--surface-alt); }
-
-.media-groups {
+.page-head-inner {
   display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
+  align-items: center;
+  gap: 2.4rem;
 }
-.media-group h3 {
-  font-size: 1.05rem;
+.page-logo { width: 160px; height: auto; flex-shrink: 0; }
+.page-title {
   color: var(--navy);
-  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.4;
+  margin: 0 0 0.8rem;
 }
-.media-row {
+.page-head .overview-list { margin-bottom: 0; }
+
+.content { padding: 4rem 0; }
+.content-alt { background: var(--surface-alt); }
+.sub-title { color: var(--navy); font-size: 1.1rem; margin: 2rem 0 0.8rem; }
+
+.sub-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 2rem 0 0.9rem;
 }
-.media-btn {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+.sub-head .sub-title { margin: 0; white-space: nowrap; }
+.sub-head .btn { padding: 0.45em 1.4em; white-space: nowrap; }
+
+.article-grid, .video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+.short-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 220px);
+  gap: 1.4rem;
+}
+
+.article-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  overflow: hidden;
   text-decoration: none;
-  min-width: 190px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
-.media-btn:hover, .media-btn:focus-visible {
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-.media-btn .biz-name {
+.article-card:hover, .article-card:focus-visible { border-color: var(--gold); }
+.article-card img { width: 100%; height: auto; }
+.article-title {
+  display: block;
+  white-space: pre-line; /* links.js の \n で改行できる */
+  padding: 0.9rem 1rem 1.1rem;
   font-weight: 700;
-  color: var(--navy);
-  font-size: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
-.media-btn .platform-name {
-  font-size: 0.85rem;
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+.product-grid .article-card { background: #fff; }
+.product-type {
+  display: block;
+  padding: 0.7rem 1rem 0;
   color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
-.media-btn.pending {
-  border-style: dashed;
-  opacity: 0.75;
+.product-type + .article-title { padding-top: 0.2rem; }
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--navy-deep);
+  border-radius: 12px;
+  overflow: hidden;
 }
+.video-frame.is-short { aspect-ratio: 9 / 16; }
+.video-frame iframe, .video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+}
+.video-play { background: none; cursor: pointer; }
+.video-play img { width: 100%; height: 100%; object-fit: cover; }
+.video-play:focus-visible { outline: 4px solid var(--gold); outline-offset: -4px; }
+.play-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: rgba(16,35,63,0.8);
+}
+.play-mark::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 23px;
+  border-style: solid;
+  border-width: 12px 0 12px 19px;
+  border-color: transparent transparent transparent #fff;
+}
+.video-play:hover .play-mark { background: var(--navy); }
+.video-title { margin: 0.6rem 0 0; font-size: 0.92rem; line-height: 1.6; }
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.prep-list { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.prep-list li {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+}
+.prep-list span {
+  display: inline-block;
+  background: var(--gold-tint);
+  color: var(--navy-deep);
+  border-radius: 999px;
+  padding: 0.1em 0.9em;
+  margin-right: 0.8em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.back-top { text-align: center; margin: 0 0 4rem; }
 
 /* ---------- Company table ---------- */
 .company { padding: 4.5rem 0; }
@@ -482,12 +537,19 @@ a { color: inherit; }
 }
 .footer-nav a:hover { color: var(--gold); }
 
-.footer-links {
+.footer-links { font-size: 0.82rem; }
+.footer-row + .footer-row { margin-top: 0.9rem; }
+.footer-shop-title {
+  margin: 1.4rem 0 0.6rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.footer-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
   justify-content: center;
-  font-size: 0.82rem;
 }
 .footer-links a {
   color: #a9c2dd;
@@ -521,10 +583,20 @@ a { color: inherit; }
   .site-nav a:last-child { border-bottom: none; }
   .nav-toggle { display: flex; }
 
-  .biz-grid { grid-template-columns: 1fr; }
+  .biz-grid, .article-grid, .video-grid { grid-template-columns: 1fr; }
+  .short-grid, .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .page-head { padding: 2.2rem 0; }
+  .page-head-inner { flex-direction: column; gap: 1.2rem; }
+  .page-title { text-align: center; }
+  .page-logo { width: 130px; }
+  .content { padding: 3rem 0; }
+  .sub-head { gap: 0.5rem 0.7rem; flex-wrap: wrap; }
+  .sub-head .btn { font-size: 0.85rem; padding: 0.5em 1em; }
   .only-mobile { display: inline; }
   .only-desktop { display: none; }
-  .hero { padding: 3.8rem 0 3.4rem; }
+  .hero { padding: 2rem 0 3.4rem; }
+  .hero-title { margin-bottom: 5rem; }
+  .top-visual { background-image: url("../assets/img/hero-fuji-mobile.jpg"); background-position: 73% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

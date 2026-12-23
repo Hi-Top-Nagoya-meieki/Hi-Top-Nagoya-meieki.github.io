@@ -18,73 +18,110 @@
   }
 
   // --- 外部リンクの描画（links.js のデータから生成） ---
-  function makeLinkBtn(href, text) {
-    var a = document.createElement("a");
-    a.className = "link-btn";
-    a.href = href;
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function makeLink(url, className, text) {
+    var a = el("a", className, text);
+    a.href = url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.textContent = text;
     return a;
   }
 
-  function makeMediaBtn(href, bizName, platformName, pending) {
-    var a = document.createElement("a");
-    a.className = "media-btn" + (pending ? " pending" : "");
-    if (pending) {
-      a.removeAttribute("href");
-      a.setAttribute("aria-disabled", "true");
-    } else {
-      a.href = href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-    }
-    var name = document.createElement("span");
-    name.className = "biz-name";
-    name.textContent = bizName;
-    var platform = document.createElement("span");
-    platform.className = "platform-name";
-    platform.textContent = pending ? platformName + "（準備中）" : platformName;
-    a.appendChild(name);
-    a.appendChild(platform);
+  function makeArticle(item) {
+    var a = makeLink(item.url, "article-card");
+    var img = el("img");
+    img.src = item.img;
+    img.alt = "";
+    img.width = 640;
+    img.height = 335;
+    a.appendChild(img);
+    a.appendChild(el("span", "article-title", item.title));
     return a;
   }
 
-  // 事業カード内のミニリンク
-  document.querySelectorAll(".biz-links[data-biz]").forEach(function (el) {
-    var biz = HITOP_LINKS[el.getAttribute("data-biz")];
-    if (!biz) return;
-    if (biz.note) el.appendChild(makeLinkBtn(biz.note, "note"));
-    if (biz.youtube) el.appendChild(makeLinkBtn(biz.youtube, "YouTube"));
-    if (biz.booth) el.appendChild(makeLinkBtn(biz.booth, "booth"));
-  });
+  function makeProduct(item) {
+    var a = makeLink(item.url, "article-card");
+    var img = el("img");
+    img.src = item.img;
+    img.alt = "";
+    img.width = 260;
+    img.height = 260;
+    a.appendChild(img);
+    a.appendChild(el("span", "product-type", item.type));
+    a.appendChild(el("span", "article-title", item.title));
+    return a;
+  }
 
-  // メディア・販売サイトセクション（プラットフォーム別）
-  var noteWrap = document.getElementById("links-note");
-  var youtubeWrap = document.getElementById("links-youtube");
-  var boothWrap = document.getElementById("links-booth");
+  // 動画：最初は画像だけを表示し、押されたらその場で再生する
+  function makeVideo(item, isShort) {
+    var box = el("div", "video-card");
+    var frame = el("div", "video-frame" + (isShort ? " is-short" : ""));
+    var button = el("button", "video-play");
+    button.type = "button";
+    button.setAttribute("aria-label", item.title + " を再生");
+    var img = el("img");
+    img.src = "https://i.ytimg.com/vi/" + item.id + "/hqdefault.jpg";
+    img.alt = "";
+    img.loading = "lazy";
+    button.appendChild(img);
+    button.appendChild(el("span", "play-mark"));
+    button.addEventListener("click", function () {
+      var iframe = el("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + item.id + "?autoplay=1&rel=0&playsinline=1";
+      iframe.title = item.title;
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
+    frame.appendChild(button);
+    box.appendChild(frame);
+    box.appendChild(el("p", "video-title", item.title));
+    return box;
+  }
+
+  // 事業ページ：data-list の名前に対応するデータを並べる
+  var page = document.querySelector("main[data-biz]");
+  if (page) {
+    var data = HITOP_LINKS[page.getAttribute("data-biz")] || {};
+    page.querySelectorAll("[data-list]").forEach(function (wrap) {
+      var name = wrap.getAttribute("data-list");
+      (data[name] || []).forEach(function (item) {
+        if (name === "lifeArticles" || name === "moneyArticles") wrap.appendChild(makeArticle(item));
+        else if (name === "suzuriProducts" || name === "zazzleProducts") wrap.appendChild(makeProduct(item));
+        else if (name === "videos") wrap.appendChild(makeVideo(item, false));
+        else if (name === "shorts") wrap.appendChild(makeVideo(item, true));
+        else wrap.appendChild(makeLink(item.url, "btn btn-navy", item.text));
+      });
+    });
+  }
+
+  // フッターの簡易リンク（note、YouTube、Shopの順に行を分ける）
   var footerWrap = document.getElementById("footer-links");
-
-  Object.keys(HITOP_LINKS).forEach(function (key) {
-    var biz = HITOP_LINKS[key];
-    if (biz.note && noteWrap) {
-      noteWrap.appendChild(makeMediaBtn(biz.note, biz.label, "note"));
-    }
-    if (biz.youtube && youtubeWrap) {
-      youtubeWrap.appendChild(makeMediaBtn(biz.youtube, biz.label, "YouTube"));
-    }
-    if (biz.booth && boothWrap) {
-      boothWrap.appendChild(makeMediaBtn(biz.booth, biz.label, "booth"));
-    }
-  });
-
-  // フッターの簡易リンク
   if (footerWrap) {
+    var noteRow = el("div", "footer-row");
+    var youtubeRow = el("div", "footer-row");
+    var shopRow = el("div", "footer-row");
     Object.keys(HITOP_LINKS).forEach(function (key) {
       var biz = HITOP_LINKS[key];
-      if (biz.note) footerWrap.appendChild(makeLinkBtn(biz.note, biz.label + " note"));
-      if (biz.youtube) footerWrap.appendChild(makeLinkBtn(biz.youtube, biz.label + " YouTube"));
-      if (biz.booth) footerWrap.appendChild(makeLinkBtn(biz.booth, biz.label + " booth"));
+      (biz.lifeNoteLinks || []).concat(biz.moneyNoteLinks || [], biz.natureNoteLinks || []).forEach(function (item) {
+        noteRow.appendChild(makeLink(item.url, "link-btn", item.footerText || item.text));
+      });
+      if (biz.channelLinks) youtubeRow.appendChild(makeLink(biz.channelLinks[0].url, "link-btn", biz.label + " YouTube"));
+      (biz.suzuriLinks || []).concat(biz.zazzleLinks || []).forEach(function (item) {
+        shopRow.appendChild(makeLink(item.url, "link-btn", item.text));
+      });
     });
+    footerWrap.appendChild(noteRow);
+    footerWrap.appendChild(youtubeRow);
+    footerWrap.appendChild(el("p", "footer-shop-title", "Shop"));
+    footerWrap.appendChild(shopRow);
   }
 })();
