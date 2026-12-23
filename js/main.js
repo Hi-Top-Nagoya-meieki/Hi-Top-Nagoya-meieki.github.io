@@ -103,11 +103,11 @@
     });
   }
 
-  // フッターの簡易リンク（note、YouTube、Shopの順に行を分ける）
+  // フッターの簡易リンク（情報提供：note・YouTube、Shop：SUZURI・Zazzle）
   var footerWrap = document.getElementById("footer-links");
   if (footerWrap) {
-    var noteRow = el("div", "footer-row");
-    var youtubeRow = el("div", "footer-row");
+    var noteRow = el("div", "footer-row footer-row-media");
+    var youtubeRow = el("div", "footer-row footer-row-media");
     var shopRow = el("div", "footer-row");
     Object.keys(HITOP_LINKS).forEach(function (key) {
       var biz = HITOP_LINKS[key];
@@ -119,9 +119,10 @@
         shopRow.appendChild(makeLink(item.url, "link-btn", item.text));
       });
     });
+    footerWrap.appendChild(el("p", "footer-links-title", "情報提供"));
     footerWrap.appendChild(noteRow);
     footerWrap.appendChild(youtubeRow);
-    footerWrap.appendChild(el("p", "footer-shop-title", "Shop"));
+    footerWrap.appendChild(el("p", "footer-links-title", "Shop"));
     footerWrap.appendChild(shopRow);
   }
 })();

@@ -539,12 +539,13 @@ a { color: inherit; }
 
 .footer-links { font-size: 0.82rem; }
 .footer-row + .footer-row { margin-top: 0.9rem; }
-.footer-shop-title {
+.footer-links-title {
   margin: 1.4rem 0 0.6rem;
   color: #fff;
   font-size: 0.95rem;
   font-weight: 700;
 }
+.footer-links-title:first-child { margin-top: 0; }
 .footer-row {
   display: flex;
   flex-wrap: wrap;
@@ -590,6 +591,7 @@ a { color: inherit; }
   .page-title { text-align: center; }
   .page-logo { width: 130px; }
   .content { padding: 3rem 0; }
+  .footer-row-media { flex-direction: column; align-items: center; }
   .sub-head { gap: 0.5rem 0.7rem; flex-wrap: wrap; }
   .sub-head .btn { font-size: 0.85rem; padding: 0.5em 1em; }
   .only-mobile { display: inline; }
