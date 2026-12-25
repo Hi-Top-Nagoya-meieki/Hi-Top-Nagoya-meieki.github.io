@@ -103,6 +103,42 @@
     });
   }
 
+  // アドレスのコピー（アプリ内の画面でショップが開かないとき用）
+  function copyText(text) {
+    function oldWay() {
+      var area = el("textarea");
+      area.value = text;
+      area.readOnly = true;
+      area.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      area.remove();
+      return ok;
+    }
+    if (!navigator.clipboard) return Promise.resolve(oldWay());
+    return navigator.clipboard.writeText(text).then(function () { return true; }, oldWay);
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var biz = page && HITOP_LINKS[page.getAttribute("data-biz")];
+    var links = biz && biz[button.getAttribute("data-copy")];
+    var status = button.parentNode.querySelector(".copy-status");
+    if (!links || !links[0]) { button.hidden = true; return; }
+    button.addEventListener("click", function () {
+      copyText(links[0].url).then(function (ok) {
+        if (ok) {
+          status.textContent = "コピーしました";
+        } else {
+          status.textContent = "コピーできませんでした。下のアドレスを長押ししてコピーしてください。";
+          status.appendChild(el("span", "copy-address", links[0].url));
+        }
+      });
+    });
+  });
+
   // フッターの簡易リンク（情報提供：note・YouTube、Shop：SUZURI・Zazzle）
   var footerWrap = document.getElementById("footer-links");
   if (footerWrap) {
