@@ -374,6 +374,7 @@ a { color: inherit; }
   line-height: 1.6;
 }
 
+.shop-note { margin: 0 0 0.9rem; color: var(--ink-muted); font-size: 0.85rem; }
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
